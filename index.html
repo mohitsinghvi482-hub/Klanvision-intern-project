@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Global Trade | International Trade, Procurement &amp; Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NEON</span>
+          <span class="brand-tagline">Global Trade</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#products" class="nav-link">Products</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#network" class="nav-link">Global Network</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-sm"
+          onclick="changeEnquiryMode('Request a Business Quote')">Request Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-slides">
+        <div class="hero-slide hero-slide-port active"></div>
+        <div class="hero-slide hero-slide-freight"></div>
+        <div class="hero-slide hero-slide-cargo"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">International Export, Import &amp; Supply Chain Partner</span>
+          <h1 class="hero-title">Reliable Global Trade, Procurement &amp; Multi-Modal Logistics</h1>
+          <p class="hero-intro">
+            Neon Global Trade helps manufacturers, wholesalers, and commercial buyers coordinate cross-border sourcing,
+            trade documentation, customs compliance, and international cargo movement from origin to destination.
+          </p>
+
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <strong>Export Coordination</strong>
+              <span>Origin sourcing, packing &amp; export docs</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>Import Operations</strong>
+              <span>HS classification &amp; customs clearance</span>
+            </div>
+            <div class="hero-highlight">
+              <strong>Multi-Modal Freight</strong>
+              <span>Sea, air &amp; inland cargo delivery</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" onclick="changeEnquiryMode('Request a Business Quote')">Request a
+              Business Quote</a>
+            <a href="#services" class="btn btn-outline-light">Explore Trade Services</a>
+          </div>
+
+          <div class="hero-slider-controls">
+            <button type="button" class="slide-dot active" onclick="goToSlide(0)"></button>
+            <button type="button" class="slide-dot" onclick="goToSlide(1)"></button>
+            <button type="button" class="slide-dot" onclick="goToSlide(2)"></button>
+            <span class="slide-label" id="slideLabel">01 / International Container Port</span>
+          </div>
+        </div>
+
+        <!-- Quick Enquiry Box -->
+        <aside class="hero-panel">
+          <div class="hero-panel-header">
+            <h2>Quick Trade &amp; Freight Enquiry</h2>
+            <p>Select your transport mode and share route details for a commercial response.</p>
+          </div>
+
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" onclick="selectTransportMode(this, 'Sea Freight')">Sea
+              Freight</button>
+            <button type="button" class="mode-tab" onclick="selectTransportMode(this, 'Air Freight')">Air
+              Freight</button>
+            <button type="button" class="mode-tab" onclick="selectTransportMode(this, 'Land Transport')">Land
+              Transport</button>
+          </div>
+
+          <form id="heroEnquiryForm" novalidate>
+            <input type="hidden" id="heroTransportMode" value="Sea Freight">
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="heroOrigin">Origin Country / Port</label>
+                <input type="text" id="heroOrigin" class="form-control" placeholder="e.g. Mumbai / Nhava Sheva"
+                  required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="heroDestination">Destination Country / Port</label>
+                <input type="text" id="heroDestination" class="form-control" placeholder="e.g. Rotterdam / Dubai"
+                  required>
+                <span class="form-error"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="heroTradeType">Trade Requirement</label>
+                <select id="heroTradeType" class="form-control" required>
+                  <option value="">Select requirement</option>
+                  <option value="Export Shipment">Export Shipment</option>
+                  <option value="Import Shipment">Import Shipment</option>
+                  <option value="Product Sourcing">Product Sourcing</option>
+                  <option value="Customs & Warehousing">Customs &amp; Warehousing</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="heroCargo">Product / Cargo Category</label>
+                <input type="text" id="heroCargo" class="form-control" placeholder="e.g. Textiles, Machinery" required>
+                <span class="form-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="heroEmail">Business Email</label>
+              <input type="email" id="heroEmail" class="form-control" placeholder="name@company.com" required>
+              <span class="form-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="heroSubmitBtn">Submit Sea Freight Enquiry</button>
+            <p class="panel-note">Direct coordination for commercial shipments and bulk procurement.</p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Core Logistics Capabilities</span>
+          <h2 class="section-title">Our Comprehensive Services</h2>
+          <p class="section-subtitle">
+            Integrated freight forwarding, storage, and customs coordination built to keep commercial cargo moving
+            predictably across borders.
+          </p>
+        </div>
+
+        <div class="grid-5">
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1">
+                </path>
+                <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path>
+                <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path>
+                <path d="M12 10v4"></path>
+              </svg>
+            </div>
+            <h3>Sea Freight</h3>
+            <p>Full Container Load (FCL) and Less-than-Container Load (LCL) ocean transport for bulk commercial
+              shipments.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z">
+                </path>
+              </svg>
+            </div>
+            <h3>Air Freight</h3>
+            <p>Time-sensitive international air cargo coordination for high-value electronics, samples, and urgent
+              industrial orders.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <h3>Land Transportation</h3>
+            <p>Inland trucking, container drayage, and cross-border road haulage linking factories, ports, and
+              distribution hubs.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l7-4 7 4v14"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+            </div>
+            <h3>Warehouse &amp; Distribution</h3>
+            <p>Structured cargo consolidation, palletized storage, inventory handling, and scheduled regional dispatch.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="m9 15 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Customs Clearance</h3>
+            <p>Import and export clearance coordination, HS tariff classification support, and port release
+              documentation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Portfolio -->
+    <section class="section section-light" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Multi-Category Trade</span>
+          <h2 class="section-title">Explore Our Global Product Portfolio</h2>
+          <p class="section-subtitle">
+            Neon coordinates commercial sourcing and export-import supply across essential agricultural, industrial, and
+            consumer trade categories.
+          </p>
+        </div>
+
+        <div class="portfolio-filters">
+          <button type="button" class="filter-btn active" onclick="filterProducts(this, 'all')">All Categories</button>
+          <button type="button" class="filter-btn" onclick="filterProducts(this, 'agri')">Agricultural</button>
+          <button type="button" class="filter-btn" onclick="filterProducts(this, 'industrial')">Industrial &amp; Raw
+            Materials</button>
+          <button type="button" class="filter-btn" onclick="filterProducts(this, 'consumer')">Textiles, Electronics
+            &amp; Consumer</button>
+        </div>
+
+        <div class="grid-4" id="productGrid">
+          <article class="card product-card" data-category="agri">
+            <span class="product-tag">Agricultural</span>
+            <h3>Agricultural Products</h3>
+            <p>Grains, pulses, oilseeds, spices, coffee, and processed food commodities sourced with export-grade
+              packaging.</p>
+          </article>
+
+          <article class="card product-card" data-category="industrial">
+            <span class="product-tag">Industrial</span>
+            <h3>Industrial Machinery</h3>
+            <p>Manufacturing equipment, packaging machines, CNC components, pumps, and spare parts for plant operations.
+            </p>
+          </article>
+
+          <article class="card product-card" data-category="consumer">
+            <span class="product-tag">Apparel</span>
+            <h3>Textiles &amp; Garments</h3>
+            <p>Woven fabrics, cotton yarn, technical textiles, home linens, and commercial apparel lines for retail
+              buyers.</p>
+          </article>
+
+          <article class="card product-card" data-category="consumer">
+            <span class="product-tag">Technology</span>
+            <h3>Electronics &amp; Electrical</h3>
+            <p>Switchgear, LED lighting, cabling, power supplies, and commercial electronic assemblies.</p>
+          </article>
+
+          <article class="card product-card" data-category="industrial">
+            <span class="product-tag">Commodities</span>
+            <h3>Raw Materials</h3>
+            <p>Industrial minerals, steel products, aluminum billets, timber, and primary manufacturing inputs.</p>
+          </article>
+
+          <article class="card product-card" data-category="consumer">
+            <span class="product-tag">Retail</span>
+            <h3>Consumer Goods</h3>
+            <p>Packaged household items, personal care products, kitchenware, and general merchandise for wholesale
+              distribution.</p>
+          </article>
+
+          <article class="card product-card" data-category="industrial">
+            <span class="product-tag">Specialty</span>
+            <h3>Chemicals &amp; Polymers</h3>
+            <p>Industrial-grade resins, packaging polymers, coatings, and non-hazardous chemical inputs with SDS
+              compliance.</p>
+          </article>
+
+          <article class="card product-card" data-category="industrial">
+            <span class="product-tag">Infrastructure</span>
+            <h3>Construction Materials</h3>
+            <p>Ceramic tiles, sanitaryware, fasteners, pipes, and structural hardware for commercial building projects.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Procurement -->
+    <section class="section" id="procurement">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Strategic Sourcing</span>
+          <h2 class="section-title">Procurement Solutions</h2>
+          <p class="section-subtitle">
+            Structured B2B procurement workflows designed to help international buyers source reliable products at
+            commercial scale.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Global Supplier Sourcing</h3>
+            <p>Identify qualified manufacturers and export-ready suppliers across key production regions matching your
+              technical specifications.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Product Procurement</h3>
+            <p>End-to-end management of product requisitions, sample evaluation, and commercial order placement.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Supplier Identification</h3>
+            <p>Shortlist vetted production partners based on capacity, export history, lead times, and compliance
+              readiness.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">04</div>
+            <h3>Price Negotiation Support</h3>
+            <p>Benchmark unit pricing, Incoterms, and payment milestones to achieve competitive landed costs.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">05</div>
+            <h3>Purchase Coordination</h3>
+            <p>Align purchase orders, production schedules, and dispatch timelines between buyer teams and factory
+              floors.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">06</div>
+            <h3>Bulk Order Procurement</h3>
+            <p>Coordinate high-volume, multi-container orders with staggered delivery schedules and consolidated
+              shipping.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Procurement Network -->
+    <section class="section section-light">
+      <div class="container split-layout">
+        <div>
+          <span class="eyebrow">Procurement Advantage</span>
+          <h2 class="section-title">Why Choose Our Procurement Network?</h2>
+          <p class="section-subtitle">
+            Cross-border purchasing requires clear supplier visibility, accurate specifications, and dependable
+            communication at every stage.
+          </p>
+          <div style="margin-top: 24px;">
+            <a href="#contact" class="btn btn-primary" onclick="changeEnquiryMode('Become a Business Partner')">Connect
+              With Procurement Team</a>
+          </div>
+        </div>
+
+        <div class="pillar-list">
+          <div class="pillar-item">
+            <span class="pillar-num">01</span>
+            <div>
+              <h3>Verified Supplier Information</h3>
+              <p>Business registration, export capability, and production details are reviewed before supplier
+                onboarding.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <span class="pillar-num">02</span>
+            <div>
+              <h3>Competitive Sourcing Opportunities</h3>
+              <p>Compare quotations across multiple vetted producers to balance unit cost, quality, and lead time.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <span class="pillar-num">03</span>
+            <div>
+              <h3>Multiple Product Categories</h3>
+              <p>Consolidate sourcing across agricultural, industrial, textile, electronics, and consumer lines under
+                one coordinator.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <span class="pillar-num">04</span>
+            <div>
+              <h3>Professional Supplier Coordination</h3>
+              <p>Structured follow-ups on sampling, packaging artwork, production milestones, and cargo readiness.</p>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <span class="pillar-num">05</span>
+            <div>
+              <h3>Transparent Procurement Communication</h3>
+              <p>Clear documentation of specifications, Incoterms, and status updates without hidden intermediaries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation -->
+    <section class="section" id="documentation">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Trade Paperwork</span>
+          <h2 class="section-title">Documentation &amp; Compliance</h2>
+          <p class="section-subtitle">
+            Accurate trade documentation prevents port delays, customs holds, and banking discrepancies. We coordinate
+            preparation and verification for every shipment.
+          </p>
+        </div>
+
+        <div class="doc-grid">
+          <article class="doc-card">
+            <h3>Commercial Invoice</h3>
+            <p>Itemized valuation, HS codes, Incoterms, buyer/seller details, and payment terms aligned with customs
+              declarations.</p>
+          </article>
+
+          <article class="doc-card">
+            <h3>Packing List</h3>
+            <p>Detailed carton counts, net and gross weights, dimensions, and container loading breakdown for port and
+              warehouse teams.</p>
+          </article>
+
+          <article class="doc-card">
+            <h3>Certificate of Origin</h3>
+            <p>Chamber-attested origin documentation supporting preferential tariff eligibility and destination import
+              requirements.</p>
+          </article>
+
+          <article class="doc-card">
+            <h3>Bill of Lading / Airway Bill</h3>
+            <p>Carrier transport contracts, consignee instructions, and telex or original release coordination for ocean
+              and air cargo.</p>
+          </article>
+
+          <article class="doc-card">
+            <h3>Export &amp; Import Documentation</h3>
+            <p>Shipping bills, export declarations, import permits, and letter-of-credit supporting paperwork checked
+              prior to dispatch.</p>
+          </article>
+
+          <article class="doc-card">
+            <h3>Trade Documentation Guidance</h3>
+            <p>Practical checklists tailored to destination country rules, product category requirements, and agreed
+              Incoterms.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customs Compliance -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Regulatory Readiness</span>
+          <h2 class="section-title">Customs &amp; Trade Compliance</h2>
+          <p class="section-subtitle">
+            Structured coordination with licensed customs brokers and trade authorities to keep cross-border cargo
+            compliant from origin to final clearance.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="compliance-box">
+            <h3>Customs Clearance Coordination</h3>
+            <p>Timely filing of import and export entries, port gate-in tracking, and coordination with destination
+              customs agents.</p>
+          </article>
+
+          <article class="compliance-box">
+            <h3>Import / Export Regulations</h3>
+            <p>Pre-shipment review of country-specific restrictions, labeling rules, and mandatory product certificates.
+            </p>
+          </article>
+
+          <article class="compliance-box">
+            <h3>HS Code Classification Support</h3>
+            <p>Accurate Harmonized System tariff code mapping to avoid misclassification penalties and clearance holds.
+            </p>
+          </article>
+
+          <article class="compliance-box">
+            <h3>Duties and Tax Information</h3>
+            <p>Transparent breakdown of applicable customs duties, VAT/GST, and port handling charges for landed cost
+              planning.</p>
+          </article>
+
+          <article class="compliance-box">
+            <h3>Trade Compliance Documentation</h3>
+            <p>Audit-ready archival of customs entries, inspection certificates, and regulatory declarations for every
+              consignment.</p>
+          </article>
+
+          <article class="compliance-box">
+            <h3>Incoterms Alignment</h3>
+            <p>Clear responsibility mapping across EXW, FOB, CIF, DAP, and DDP shipments so buyers and suppliers stay
+              aligned.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality Assurance -->
+    <section class="section" id="quality">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Inspection &amp; Standards</span>
+          <h2 class="section-title">Quality Assurance</h2>
+          <p class="section-subtitle">
+            Every commercial order is verified against buyer specifications and export packaging standards before
+            leaving the origin facility.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Product Quality Inspection</h3>
+            <p>Physical inspection of finished goods for workmanship, dimensions, finish, and functional consistency.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Supplier Quality Verification</h3>
+            <p>Review of factory production processes, quality control logs, and internal testing practices.</p>
+          </article>
+
+          <article class="card">
+            <h3>Product Specification Checks</h3>
+            <p>Line-by-line comparison against buyer technical sheets, material grades, and approved reference samples.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Packaging Standards</h3>
+            <p>Verification of export-grade cartons, palletization, moisture protection, and barcode or shipping marks.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Pre-Shipment Inspection Coordination</h3>
+            <p>Scheduled third-party or on-site pre-shipment checks and container loading supervision prior to sealing.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Quality Documentation</h3>
+            <p>Structured inspection reports, photo evidence, and batch checklists shared with the buyer before
+              dispatch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supply Chain -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Integrated Operations</span>
+          <h2 class="section-title">End-to-End Logistics Supply Chain Operations</h2>
+          <p class="section-subtitle">
+            Eight coordinated operational stages connecting initial product sourcing to final commercial delivery.
+          </p>
+        </div>
+
+        <div class="supply-chain-grid">
+          <article class="supply-step">
+            <span class="supply-step-badge">1</span>
+            <h3>Product Sourcing</h3>
+            <p>Match product requirements with vetted manufacturers and export suppliers.</p>
+          </article>
+
+          <article class="supply-step">
+            <span class="supply-step-badge">2</span>
+            <h3>Supplier Coordination</h3>
+            <p>Manage sampling, specification sign-off, and production scheduling.</p>
+          </article>
+
+          <article class="supply-step">
+            <span class="supply-step-badge">3</span>
+            <h3>Purchase Management</h3>
+            <p>Oversee PO confirmations, milestones, and pre-dispatch readiness.</p>
+          </article>
+
+          <article class="supply-step">
+            <span class="supply-step-badge">4</span>
+            <h3>Export Documentation</h3>
+            <p>Prepare commercial invoices, packing lists, and origin certificates.</p>
+          </article>
+
+          <article class="supply-step">
+            <span class="supply-step-badge">5</span>
+            <h3>Customs Coordination</h3>
+            <p>Handle export/import filings, HS codes, and regulatory clearances.</p>
+          </article>
+
+          <article class="supply-step">
+            <span class="supply-step-badge">6</span>
+            <h3>International Shipping</h3>
+            <p>Book and monitor sea, air, or cross-border land freight movements.</p>
+          </article>
+
+          <article class="supply-step">
+            <span class="supply-step-badge">7</span>
+            <h3>Warehousing</h3>
+            <p>Consolidate, store, and sort cargo at origin or destination hubs.</p>
+          </article>
+
+          <article class="supply-step">
+            <span class="supply-step-badge">8</span>
+            <h3>Final Delivery Coordination</h3>
+            <p>Arrange last-mile inland transport to the buyer's warehouse or site.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Business Process</span>
+          <h2 class="section-title">How Neon Global Trade Works</h2>
+          <p class="section-subtitle">
+            Select any stage in our 6-step trade workflow to review how we take your requirement from initial enquiry to
+            final delivery.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <button type="button" class="timeline-step active" onclick="selectProcessStep(this, 0)">
+            <span class="timeline-step-num">Step 01</span>
+            <h3>Submit Business Enquiry</h3>
+            <p>Share your trade, sourcing, or freight requirement.</p>
+          </button>
+
+          <button type="button" class="timeline-step" onclick="selectProcessStep(this, 1)">
+            <span class="timeline-step-num">Step 02</span>
+            <h3>Share Product Requirements</h3>
+            <p>Provide specs, volume, Incoterms, and target ports.</p>
+          </button>
+
+          <button type="button" class="timeline-step" onclick="selectProcessStep(this, 2)">
+            <span class="timeline-step-num">Step 03</span>
+            <h3>Supplier / Buyer Coordination</h3>
+            <p>Align vetted trade partners and logistics capacity.</p>
+          </button>
+
+          <button type="button" class="timeline-step" onclick="selectProcessStep(this, 3)">
+            <span class="timeline-step-num">Step 04</span>
+            <h3>Quotation &amp; Confirmation</h3>
+            <p>Review commercial terms, freight rates, and lead times.</p>
+          </button>
+
+          <button type="button" class="timeline-step" onclick="selectProcessStep(this, 4)">
+            <span class="timeline-step-num">Step 05</span>
+            <h3>Documentation &amp; Shipment</h3>
+            <p>Complete inspections, customs filings, and dispatch.</p>
+          </button>
+
+          <button type="button" class="timeline-step" onclick="selectProcessStep(this, 5)">
+            <span class="timeline-step-num">Step 06</span>
+            <h3>Delivery &amp; Business Follow-up</h3>
+            <p>Confirm arrival, release cargo, and support repeat orders.</p>
+          </button>
+        </div>
+
+        <div class="timeline-detail">
+          <div>
+            <h4 id="timelineDetailTitle">Step 01: Submit Business Enquiry</h4>
+            <p id="timelineDetailDesc">
+              Reach out via our enquiry panel or quote form with your product category, origin/destination lane, and
+              whether you need sourcing, shipping, or full-service trade coordination.
+            </p>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm">Start Step 01</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warehousing -->
+    <section class="section section-light" id="warehousing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Storage &amp; Fulfillment</span>
+          <h2 class="section-title">Warehousing &amp; Distribution</h2>
+          <p class="section-subtitle">
+            Organized port-adjacent and inland warehousing capabilities supporting cargo consolidation, inventory
+            control, and regional distribution.
+          </p>
+        </div>
+
+        <div class="warehouse-showcase">
+          <div class="warehouse-media">
+            <img src="assets/images/warehouse-ops.jpg"
+              alt="Modern international logistics warehouse interior with organized pallet racking and shipping boxes"
+              loading="lazy">
+          </div>
+
+          <div class="warehouse-caps">
+            <article class="warehouse-cap">
+              <h3>Warehouse Coordination</h3>
+              <p>Scheduled dock appointments, container stuffing/destuffing, and facility allocation near major ports.
+              </p>
+            </article>
+
+            <article class="warehouse-cap">
+              <h3>Inventory Handling</h3>
+              <p>Barcode receiving, SKU sorting, palletizing, and batch-level stock reconciliation.</p>
+            </article>
+
+            <article class="warehouse-cap">
+              <h3>Cargo Storage</h3>
+              <p>Clean, dry, and secure short-term or bonded storage suited for commercial and industrial goods.</p>
+            </article>
+
+            <article class="warehouse-cap">
+              <h3>Distribution Management</h3>
+              <p>Order-based picking, regional dispatch planning, and multi-drop commercial deliveries.</p>
+            </article>
+
+            <article class="warehouse-cap">
+              <h3>Shipment Tracking Coordination</h3>
+              <p>Milestone visibility from warehouse gate-out through port loading, transit, and proof of delivery.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buyers & Suppliers -->
+    <section class="section" id="network">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Trade Ecosystem</span>
+          <h2 class="section-title">Global Buyers &amp; Suppliers</h2>
+          <p class="section-subtitle">
+            Neon bridges commercial buyers seeking dependable supply with qualified manufacturers ready for
+            international export.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="network-card">
+            <div>
+              <h3>International Buyer Network</h3>
+              <p>
+                Built for importers, wholesalers, distributors, and industrial buyers looking for verified suppliers,
+                transparent pricing, and coordinated shipping.
+              </p>
+              <ul class="card-list">
+                <li>Access vetted manufacturers across multiple product categories</li>
+                <li>Receive consolidated landed-cost quotations and lead times</li>
+                <li>Coordinate pre-shipment quality checks and import documentation</li>
+              </ul>
+            </div>
+            <div>
+              <a href="#contact" class="btn btn-primary"
+                onclick="changeEnquiryMode('Submit Import / Export Enquiry')">Submit Buyer Enquiry</a>
+            </div>
+          </article>
+
+          <article class="network-card">
+            <div>
+              <h3>Global Supplier Network</h3>
+              <p>
+                Designed for manufacturers and exporters seeking structured international buyer introductions, export
+                compliance support, and freight logistics.
+              </p>
+              <ul class="card-list">
+                <li>Connect with serious commercial buyers across global markets</li>
+                <li>Streamline export paperwork, HS classification, and port bookings</li>
+                <li>Long-term business partnership opportunities for repeat trade</li>
+              </ul>
+            </div>
+            <div>
+              <a href="#contact" class="btn btn-outline-dark"
+                onclick="changeEnquiryMode('Become a Business Partner')">Register as a Trade Partner</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Neon -->
+    <section class="section section-light" id="about">
+      <div class="container">
+        <div class="section-header section-header-center">
+          <span class="eyebrow">Our Standards</span>
+          <h2 class="section-title">Why Businesses Choose Neon</h2>
+          <p class="section-subtitle">
+            Consistent execution, clear documentation, and accountable coordination across every international trade
+            transaction.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Professional Business Approach</h3>
+            <p>Structured commercial workflows, formal quotations, and disciplined timelines built for B2B trade teams.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Global Trade Connectivity</h3>
+            <p>Coordinated sea, air, and inland transport corridors linking manufacturing hubs with international ports.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Quality-Focused Operations</h3>
+            <p>Specification checks, export packaging verification, and inspection coordination before cargo dispatch.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Transparent Communication</h3>
+            <p>Clear Incoterms, documented cost breakdowns, and proactive status updates at every milestone.</p>
+          </article>
+
+          <article class="card">
+            <h3>Customer-Oriented Solutions</h3>
+            <p>Tailored sourcing and logistics plans aligned to your cargo volume, urgency, and destination rules.</p>
+          </article>
+
+          <article class="card">
+            <h3>Reliable Business Coordination</h3>
+            <p>Single-point accountability across suppliers, inspectors, customs brokers, and freight carriers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Partner Feedback</span>
+          <h2 class="section-title">Trusted by Businesses Worldwide</h2>
+          <p class="section-subtitle">
+            We publish only verified client testimonials and partner feedback from completed commercial engagements.
+          </p>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-notice">
+            <h3>Verified Reviews Policy</h3>
+            <p>
+              To maintain transparency and authenticity, Neon Global Trade does not display unverified ratings or
+              fabricated client quotes. Verified partner experiences are published here only after shipment completion
+              and written partner consent.
+            </p>
+            <div class="verified-list">
+              <div class="verified-item">
+                <strong>Verified Partner Reviews</strong>
+                <span>Verified client testimonials will appear in this space as partner-approved trade reviews are
+                  recorded.</span>
+              </div>
+              <div class="verified-item">
+                <strong>Commercial References</strong>
+                <span>Prospective buyers and suppliers may request direct trade capability references during
+                  onboarding.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-card">
+            <h3>Share Partner Feedback</h3>
+            <p>Completed a shipment or sourcing project with Neon? Submit your verified business experience.</p>
+            <form id="feedbackForm" novalidate>
+              <div class="form-group">
+                <label for="fbCompany">Company &amp; Contact Name</label>
+                <input type="text" id="fbCompany" class="form-control" placeholder="e.g. A. Sharma, Apex Imports Ltd."
+                  required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="fbService">Service Used</label>
+                <select id="fbService" class="form-control" required>
+                  <option value="">Select service</option>
+                  <option value="Global Product Procurement">Global Product Procurement</option>
+                  <option value="Sea / Air Freight Forwarding">Sea / Air Freight Forwarding</option>
+                  <option value="Customs &amp; Documentation">Customs &amp; Documentation</option>
+                  <option value="Warehousing &amp; Distribution">Warehousing &amp; Distribution</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="fbMessage">Your Experience</label>
+                <textarea id="fbMessage" class="form-control" rows="3"
+                  placeholder="Describe your coordination, communication, or delivery experience..."
+                  required></textarea>
+                <span class="form-error"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Submit Feedback for Verification</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Enquiry -->
+    <section class="section section-dark" id="contact">
+      <div class="container cta-wrapper">
+        <div>
+          <span class="eyebrow">Get Started</span>
+          <h2 class="section-title">Ready to Start Your Global Trade Journey?</h2>
+          <p class="section-subtitle">
+            Choose the enquiry type that matches your business goal and our trade coordination team will follow up with
+            the next steps.
+          </p>
+
+          <div class="cta-actions-list">
+            <button type="button" class="cta-action-btn active" onclick="changeEnquiryMode('Request a Business Quote')">
+              <span>Request a Business Quote</span>
+              <span>&rarr;</span>
+            </button>
+            <button type="button" class="cta-action-btn" onclick="changeEnquiryMode('Become a Business Partner')">
+              <span>Become a Business Partner</span>
+              <span>&rarr;</span>
+            </button>
+            <button type="button" class="cta-action-btn" onclick="changeEnquiryMode('Submit Import / Export Enquiry')">
+              <span>Submit Import / Export Enquiry</span>
+              <span>&rarr;</span>
+            </button>
+            <button type="button" class="cta-action-btn" onclick="changeEnquiryMode('Contact Neon')">
+              <span>Contact Neon</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="enquiry-form-card">
+          <h3 id="enquiryFormTitle">Request a Business Quote</h3>
+          <p>Provide your company details and trade requirements for a tailored commercial response.</p>
+
+          <form id="mainEnquiryForm" novalidate>
+            <input type="hidden" id="enquiryTypeInput" value="Request a Business Quote">
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="eqName">Full Name</label>
+                <input type="text" id="eqName" class="form-control" placeholder="Your full name" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="eqCompany">Company Name</label>
+                <input type="text" id="eqCompany" class="form-control" placeholder="Registered business name" required>
+                <span class="form-error"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="eqEmail">Business Email</label>
+                <input type="email" id="eqEmail" class="form-control" placeholder="you@company.com" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="eqPhone">Phone / WhatsApp</label>
+                <input type="tel" id="eqPhone" class="form-control" placeholder="+1 555 019 2834" required>
+                <span class="form-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="eqCategory">Product Category or Service Needed</label>
+              <select id="eqCategory" class="form-control" required>
+                <option value="">Select an option</option>
+                <option value="Agricultural Products">Agricultural Products</option>
+                <option value="Industrial Machinery">Industrial Machinery</option>
+                <option value="Textiles &amp; Garments">Textiles &amp; Garments</option>
+                <option value="Electronics &amp; Electrical">Electronics &amp; Electrical</option>
+                <option value="Raw Materials &amp; Consumer Goods">Raw Materials &amp; Consumer Goods</option>
+                <option value="Sea / Air / Land Freight">Sea / Air / Land Freight</option>
+                <option value="Customs, QA &amp; Warehousing">Customs, QA &amp; Warehousing</option>
+              </select>
+              <span class="form-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="eqDetails">Trade Requirements &amp; Route Details</label>
+              <textarea id="eqDetails" class="form-control" rows="4"
+                placeholder="Share product specifications, estimated volume, origin, destination port, and preferred Incoterms..."
+                required></textarea>
+              <span class="form-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-logo">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20"></path>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                </path>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" style="color: #ffffff;">NEON</span>
+              <span class="brand-tagline">Global Trade</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            International trade, global procurement, documentation compliance, and multi-modal logistics coordination
+            for commercial buyers and suppliers.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#network">Global Network</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Trade Solutions</h4>
+          <ul class="footer-links">
+            <li><a href="#procurement">Procurement Solutions</a></li>
+            <li><a href="#documentation">Documentation &amp; Compliance</a></li>
+            <li><a href="#quality">Quality Assurance</a></li>
+            <li><a href="#process">How Neon Works</a></li>
+            <li><a href="#warehousing">Warehousing &amp; Distribution</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Corporate Contact</h4>
+          <ul class="footer-contact">
+            <li>Trade Desk: info@neonglobaltrade.com</li>
+            <li>Partner Desk: partners@neonglobaltrade.com</li>
+            <li>Hours: Mon - Sat, 9:00 AM - 6:30 PM</li>
+            <li>Operations: Sea, Air &amp; Inland Freight Coordination</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Neon Global Trade. All rights reserved.</span>
+        <span>International Trade, Procurement &amp; Logistics</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastNotification"></div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
